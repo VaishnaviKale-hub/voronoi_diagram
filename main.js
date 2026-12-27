@@ -14,7 +14,7 @@ const setup = () => {
   r.InitWindow(screen.width, screen.height, "Voronoi");
   r.SetTargetFPS(screen.fps);
 
-  const sites = createRandomSites(30, screen);
+  const sites = createRandomSites(40, screen);
   const pixelSize = 1;
 
   return { screen, sites, pixelSize };
@@ -22,9 +22,11 @@ const setup = () => {
 
 const loop = (world) => {
   const { screen, sites, pixelSize } = world;
+
   while (!r.WindowShouldClose()) {
     r.BeginDrawing();
     r.ClearBackground(r.WHITE);
+
     drawVoronoi(screen, sites, pixelSize);
     drawSites(sites);
 
