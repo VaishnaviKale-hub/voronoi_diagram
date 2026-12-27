@@ -1,11 +1,12 @@
 const r = require("raylib");
 
 const { createRandomSites, drawSites } = require("./src/sites");
+const { drawVoronoi } = require("./voronoi");
 
 const setup = () => {
   const screen = {
-    width: 500,
-    height: 500,
+    width: 800,
+    height: 800,
     fps: 60,
   };
 
@@ -13,17 +14,18 @@ const setup = () => {
   r.InitWindow(screen.width, screen.height, "Voronoi");
   r.SetTargetFPS(screen.fps);
 
-  const sites = createRandomSites(20, screen);
+  const sites = createRandomSites(30, screen);
+  const pixelSize = 1;
 
-  return { screen, sites };
+  return { screen, sites, pixelSize };
 };
 
 const loop = (world) => {
-  const { sites } = world;
+  const { screen, sites, pixelSize } = world;
   while (!r.WindowShouldClose()) {
     r.BeginDrawing();
     r.ClearBackground(r.WHITE);
-
+    drawVoronoi(screen, sites, pixelSize);
     drawSites(sites);
 
     r.EndDrawing();
