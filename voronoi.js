@@ -1,6 +1,6 @@
 const r = require("raylib");
 
-const { distance } = require("./geometry.js");
+const { distance, manhattanDistance } = require("./geometry.js");
 
 const findNearestSite = function (point, sites) {
   let nearestSite = sites[0];
@@ -8,6 +8,7 @@ const findNearestSite = function (point, sites) {
 
   for (let i = 1; i < sites.length; i++) {
     const currentDistance = distance(point, sites[i]);
+    // const currentDistance = manhattanDistance(point, sites[i]);
 
     if (currentDistance < nearestDistance) {
       nearestSite = sites[i];
@@ -25,7 +26,7 @@ const drawVoronoi = function (screen, sites, pixelSize) {
 
       const nearestSite = findNearestSite(point, sites);
 
-      r.DrawRectangle(x, y, pixelSize, pixelSize, nearestSite.color);
+      r.DrawPixel(x, y, nearestSite.color);
     }
   }
 };
