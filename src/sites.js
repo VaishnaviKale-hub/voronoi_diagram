@@ -30,7 +30,8 @@ const updateSite = (screen, sites) => {
 
 const drawSites = (sites) => {
   sites.forEach((site) => {
-    r.DrawCircle(site.x, site.y, 5, r.BLACK);
+    r.DrawCircle(site.x, site.y, 6, r.BLACK);
+    r.DrawCircle(site.x, site.y, 2, r.WHITE);
   });
 };
 
