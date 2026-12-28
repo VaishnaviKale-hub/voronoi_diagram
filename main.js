@@ -14,7 +14,7 @@ const setup = () => {
   r.InitWindow(screen.width, screen.height, "Voronoi");
   r.SetTargetFPS(screen.fps);
 
-  const sites = createRandomSites(25, screen, 3);
+  const sites = createRandomSites(20, screen);
   const pixelSize = 1;
 
   return { screen, sites, pixelSize };
