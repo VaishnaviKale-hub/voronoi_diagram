@@ -23,6 +23,7 @@ const updateSite = (screen, sites) => {
       site.direction = -site.direction;
     }
     site.x += site.direction;
+    site.y -= site.direction;
   });
 };
 

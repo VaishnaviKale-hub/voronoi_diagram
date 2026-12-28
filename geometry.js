@@ -13,7 +13,12 @@ const manhattanDistance = (point1, point2) => {
 };
 
 const isBounderyTouch = (screen, point) => {
-  return point.x <= 0 || point.x >= screen.width;
+  return (
+    point.x <= 0 ||
+    point.x >= screen.width ||
+    point.y <= 0 ||
+    point.y >= screen.height
+  );
 };
 
 module.exports = { distance, manhattanDistance, isBounderyTouch };
